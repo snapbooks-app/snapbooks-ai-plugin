@@ -35,7 +35,7 @@ For an unbooked document the user wants booked:
 1. Take accounts only from `get_gl_accounts` and VAT codes only from `get_tax_codes`. Never invent a code.
 2. Follow how similar documents were booked before; say which document you followed.
 3. Check `get_period_lock`: the entry date must be after the lock.
-4. Call `create_journal_entry` with the document's `file_id`. Nothing is booked until the user approves it on the card (or, without cards, books it in the Snapbooks app).
+4. Call `create_journal_entry` with the document's `file_id`. Nothing is booked until the user approves it on the card or in the host's approval dialog (Claude Code), or, with neither, books it in the Snapbooks app.
 
 If you are unsure about the account or the VAT treatment (for example mixed private and business use, or a foreign supplier), say what is unclear and ask instead of guessing.
 
@@ -43,6 +43,6 @@ If you are unsure about the account or the VAT treatment (for example mixed priv
 
 - `read_document` shows payment requests that have not completed.
 - `search_bank_transactions` with the amount (and `free_text` for the supplier or KID) finds the payment in the bank.
-- If the money has left the bank but the invoice is still open, offer to post the bank transaction against the invoice with `create_posted_payment`; where the host supports it, the user approves it on a card.
+- If the money has left the bank but the invoice is still open, offer to post the bank transaction against the invoice with `create_posted_payment`; where the host supports it, the user approves it on a card or in the host's approval dialog (Claude Code).
 
 The connector does not pay invoices. Paying is done in the user's online bank or the Snapbooks app.

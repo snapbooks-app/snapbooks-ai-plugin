@@ -1,7 +1,7 @@
 {
   "name": "snapbooks",
   "displayName": "Snapbooks",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Norwegian accounting in Snapbooks from Claude: look up the books, read vouchers, check bank transactions, prepare journal entries, invoices, bank postings and payroll changes for you to approve.",
   "author": {
     "name": "Snapbooks AS",
